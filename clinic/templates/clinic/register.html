@@ -1,0 +1,17 @@
+{% extends "clinic/base.html" %}
+{% block title %}ثبت‌نام بیمار{% endblock %}
+{% block layout %}form-layout{% endblock %}
+{% block content %}
+<section class="sheet">
+  <h1>ثبت‌نام بیمار</h1>
+  <p class="lede">برای ساخت حساب، اطلاعات فردی و راه ورود خود را وارد کنید.</p>
+  <form method="post">
+    {% csrf_token %}
+    {% include "clinic/fields.html" %}
+    <div class="actions">
+      <button class="button primary" type="submit">ساخت حساب</button>
+      <a class="button secondary" href="{% url 'login' %}">بازگشت به ورود</a>
+    </div>
+  </form>
+</section>
+{% endblock %}

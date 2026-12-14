@@ -1,0 +1,20 @@
+{% extends "clinic/base.html" %}
+{% block title %}خانهٔ بیمار{% endblock %}
+{% block content %}
+<section class="welcome">
+  <h1>خوش آمدید، <bdi>{{ profile.full_name }}</bdi></h1>
+  <p>نام کاربری <bdi class="account-name">{{ user.username }}</bdi></p>
+</section>
+<div class="home-actions">
+  <section class="sheet">
+    <h2>پروندهٔ سلامت</h2>
+    <p class="lede">اطلاعات اولیهٔ سلامت خود را ثبت یا به‌روزرسانی کنید.</p>
+    <a class="button primary" href="{% url 'health' %}">پروندهٔ سلامت</a>
+  </section>
+  <section class="sheet">
+    <h2>مشخصات فردی و تماس</h2>
+    <p class="lede">نام، شمارهٔ همراه یا کد ملی خود را اصلاح کنید.</p>
+    <a class="button secondary" href="{% url 'personal_info' %}">ویرایش مشخصات</a>
+  </section>
+</div>
+{% endblock %}

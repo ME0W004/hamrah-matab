@@ -1,0 +1,17 @@
+{% extends "clinic/base.html" %}
+{% block title %}{% if record %}ویرایش پرونده{% else %}تشکیل پرونده{% endif %}{% endblock %}
+{% block layout %}form-layout{% endblock %}
+{% block content %}
+<section class="sheet">
+  <h1>{% if record %}ویرایش پروندهٔ سلامت{% else %}تشکیل پروندهٔ سلامت{% endif %}</h1>
+  <p class="lede">همهٔ فیلدهای این فرم اختیاری‌اند.</p>
+  <form method="post">
+    {% csrf_token %}
+    {% include "clinic/fields.html" %}
+    <div class="actions">
+      <button class="button primary" type="submit">ذخیرهٔ پرونده</button>
+      <a class="button secondary" href="{% url 'health' %}">بازگشت به پرونده</a>
+    </div>
+  </form>
+</section>
+{% endblock %}

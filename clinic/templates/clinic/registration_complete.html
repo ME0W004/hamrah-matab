@@ -1,0 +1,10 @@
+{% extends "clinic/base.html" %}
+{% block title %}ثبت‌نام موفق{% endblock %}
+{% block layout %}auth-layout{% endblock %}
+{% block content %}
+<section class="sheet">
+  <h1>ثبت‌نام انجام شد</h1>
+  <p class="lede">حساب بیمار ساخته شد. با نام کاربری یا شمارهٔ همراه و گذرواژه وارد شوید.</p>
+  <a class="button primary" href="{% url 'login' %}">ورود به حساب</a>
+</section>
+{% endblock %}

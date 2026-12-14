@@ -1,0 +1,16 @@
+{% extends "clinic/base.html" %}
+{% block title %}ورود{% endblock %}
+{% block layout %}auth-layout{% endblock %}
+{% block content %}
+<section class="sheet auth-card">
+  <h1>ورود به حساب</h1>
+  <p class="lede">برای دسترسی به پروندهٔ سلامت و مشخصات فردی وارد شوید.</p>
+  <form method="post">
+    {% csrf_token %}
+    {% if next %}<input type="hidden" name="next" value="{{ next }}">{% endif %}
+    {% include "clinic/fields.html" %}
+    <button class="button primary wide" type="submit">ورود</button>
+  </form>
+  <p class="auth-footer">حساب ندارید؟ <a href="{% url 'register' %}">ثبت‌نام بیمار</a></p>
+</section>
+{% endblock %}

@@ -1,0 +1,27 @@
+{% extends "clinic/base.html" %}
+{% block title %}پروندهٔ سلامت{% endblock %}
+{% block layout %}form-layout{% endblock %}
+{% block content %}
+<section class="sheet">
+  <h1>پروندهٔ سلامت</h1>
+  <p class="lede"><bdi>{{ profile.full_name }}</bdi></p>
+  <dl class="details">
+    <div>
+      <dt>کد ملی</dt>
+      <dd><bdi>{{ profile.national_id }}</bdi> <a class="correction" href="{% url 'personal_info' %}">اصلاح کد ملی</a></dd>
+    </div>
+    {% if record %}
+      <div><dt>تاریخ تولد (میلادی)</dt><dd><bdi>{{ record.birth_date|date:"Y-m-d"|default:"وارد نشده" }}</bdi></dd></div>
+      <div><dt>گروه خونی</dt><dd><bdi dir="ltr">{{ record.get_blood_group_display|default:"وارد نشده" }}</bdi></dd></div>
+      <div><dt>شمارهٔ تماس اضطراری</dt><dd><bdi>{{ record.emergency_contact|default:"وارد نشده" }}</bdi></dd></div>
+      <div><dt>حساسیت‌ها</dt><dd class="multiline" dir="auto">{{ record.allergies|default:"وارد نشده" }}</dd></div>
+      <div><dt>سوابق بیماری</dt><dd class="multiline" dir="auto">{{ record.medical_history|default:"وارد نشده" }}</dd></div>
+    {% endif %}
+  </dl>
+  {% if not record %}<p class="empty">هنوز پروندهٔ اولیهٔ سلامت ثبت نشده است.</p>{% endif %}
+  <div class="actions">
+    <a class="button primary" href="{% url 'edit_health' %}">{% if record %}ویرایش پرونده{% else %}تشکیل پرونده{% endif %}</a>
+    <a class="button secondary" href="{% url 'home' %}">بازگشت به خانه</a>
+  </div>
+</section>
+{% endblock %}

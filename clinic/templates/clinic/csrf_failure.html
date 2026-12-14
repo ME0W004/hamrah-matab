@@ -1,0 +1,10 @@
+{% extends "clinic/base.html" %}
+{% block title %}درخواست تأیید نشد{% endblock %}
+{% block layout %}auth-layout{% endblock %}
+{% block content %}
+<section class="sheet">
+  <h1>درخواست تأیید نشد</h1>
+  <p>صفحه را دوباره باز کنید و درخواست را از همان فرم بفرستید.</p>
+  <a class="button primary" href="{% url 'home' %}">بازگشت به خانه</a>
+</section>
+{% endblock %}

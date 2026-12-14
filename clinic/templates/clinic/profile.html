@@ -1,0 +1,17 @@
+{% extends "clinic/base.html" %}
+{% block title %}ویرایش مشخصات{% endblock %}
+{% block layout %}form-layout{% endblock %}
+{% block content %}
+<section class="sheet">
+  <h1>ویرایش مشخصات فردی و تماس</h1>
+  <p class="lede">نام کاربری <bdi class="account-name">{{ user.username }}</bdi></p>
+  <form method="post">
+    {% csrf_token %}
+    {% include "clinic/fields.html" %}
+    <div class="actions">
+      <button class="button primary" type="submit">ذخیرهٔ مشخصات</button>
+      <a class="button secondary" href="{% url 'home' %}">بازگشت به خانه</a>
+    </div>
+  </form>
+</section>
+{% endblock %}
